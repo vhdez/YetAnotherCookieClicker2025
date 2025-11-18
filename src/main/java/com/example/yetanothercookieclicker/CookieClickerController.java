@@ -15,33 +15,36 @@ public class CookieClickerController {
 
     // Fields for app data
     int numberOfCookies;
-    boolean displayCookie1 = true;
-    ArrayList<Image> cookies = new ArrayList<>();
-    Image cookieImg1;
-    Image cookieImg2;
+    ArrayList<Image>  cookieImages = new ArrayList<>();
+    int currentImageNumber;
 
     // a method that gets called first (right after the Controls are displayed, but
     // before the user can use the GUI)
     public void initialize() throws Exception {
+        // Load all images
         FileInputStream input = new FileInputStream("src/Cookie1.png");
-        cookieImg1 = new Image(input);
+        cookieImages.add(new Image(input));
         input = new FileInputStream("src/Cookie2.png");
-        cookieImg2 = new Image(input);
-        cookieImgV.setImage(cookieImg1);
+        cookieImages.add(new Image(input));
+        input = new FileInputStream("src/Cookie3.png");
+        cookieImages.add(new Image(input));
+
+        // Display first image
+        currentImageNumber = 0;
+        cookieImgV.setImage(cookieImages.get(currentImageNumber));
     }
 
     // Methods for onAction code
     public void updatesCookies() throws Exception {
         numberOfCookies = numberOfCookies + 1;
-        cookiesLabel.setText("Cookies #" + numberOfCookies);
+        cookiesLabel.setText("Cookies # " + numberOfCookies);
         System.out.println("Cookies updated to:" + numberOfCookies);
-        if (displayCookie1) {
-            cookieImgV.setImage(cookieImg2);
-            displayCookie1 = false;
+        if (currentImageNumber < cookieImages.size()-1 ) {
+            currentImageNumber = currentImageNumber + 1;
         } else {
-            cookieImgV.setImage(cookieImg1);
-            displayCookie1 = true;
+                currentImageNumber = 0;
         }
+        cookieImgV.setImage(cookieImages.get(currentImageNumber));
     }
 
 
